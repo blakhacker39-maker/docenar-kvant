@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Самопроверка учебника — DOCENAR • КВАНТ</title>
+<title>Самопроверка ресурса — DOCENAR • КВАНТ</title>
 <link rel="stylesheet" href="lib/style.css">
 <link rel="icon" href="assets/images/favicon.svg">
 </head>
@@ -27,7 +27,7 @@
 (function () {
   var h = QB.h, n = 0, files = QB.TOC.list.map(function (m) { return 'modules/data/' + m.id + '.js'; });
   QB.topbar('Техническая самопроверка');
-  var main = h('main', { class: 'wrap', id: 'main' }, [h('h1', { text: 'Самопроверка учебника' }), h('p', { text: 'Страница загружает все модули и автоматически проверяет то, что можно проверить без человека. Она не заменяет проверку содержания преподавателем.' })]);
+  var main = h('main', { class: 'wrap', id: 'main' }, [h('h1', { text: 'Самопроверка ресурса' }), h('p', { text: 'Страница загружает все модули и автоматически проверяет то, что можно проверить без человека. Она не заменяет проверку содержания преподавателем.' })]);
   var out = h('div'); main.appendChild(out); document.body.appendChild(main);
   function next() {
     if (n >= files.length) return run();

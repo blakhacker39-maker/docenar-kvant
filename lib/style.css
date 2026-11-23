@@ -295,7 +295,7 @@ table.t tr.tot td{font-weight:600;border-top:2px solid var(--line)}
 .book-links{display:flex;flex-wrap:wrap;align-items:center;gap:.35rem 1.25rem;margin:0 0 1.25rem}
 .book-links a,.book-links button{border:0;background:none;padding:.35em 0;color:var(--teal-d);font:inherit;font-size:.89rem;text-decoration:underline;text-underline-offset:.2em;cursor:pointer}
 .foot .book-links{margin:0}
-#map,.program-details,.book-method [id]{scroll-margin-top:5rem}
+#map,.topic-group[id],.book-method [id]{scroll-margin-top:5rem}
 #map>h2{margin:1.5rem 0 .8rem}
 .topic-group{border:1px solid var(--line);border-radius:12px;background:var(--panel);margin:.6rem 0}
 .topic-group>summary{display:flex;gap:.65rem;align-items:center;list-style:none;cursor:pointer;font-weight:600;padding:.85rem 1rem}
