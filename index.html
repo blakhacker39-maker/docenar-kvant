@@ -4,6 +4,11 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>DOCENAR • КВАНТ. От света к устройству материи — интерактивный ресурс</title>
+<link rel="canonical" href="https://blakhacker39-maker.github.io/docenar-kvant/index.html">
+<meta property="og:title" content="DOCENAR • КВАНТ — От света к устройству материи">
+<meta property="og:description" content="22 интерактивных занятия по квантовой и ядерной физике для 11 класса: симуляции, задачи и самопроверка.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://blakhacker39-maker.github.io/docenar-kvant/assets/images/og-kvant.png">
 <meta name="description" content="Интерактивный иллюстрированный ресурс по квантовой физике для XI класса: 22 учебных модуля с моделями, заданиями и материалами для преподавателя.">
 <link rel="stylesheet" href="lib/style.css">
 <link rel="icon" href="assets/images/favicon.svg">
@@ -29,7 +34,7 @@
   var entry = last ? 'modules/' + last.m + '.html#' + last.s : 'modules/' + first.id + '.html#hook';
   var cover = h('section', { class: 'cover book-cover' });
   var illustration = h('div', { class: 'cover-art' });
-  illustration.innerHTML = QB.art.cover();
+  illustration.innerHTML = '<img class="blender-cover" src="assets/images/cover-prism.webp" width="1280" height="860" alt="Оптическая призма, дисперсия света и атомные орбитали (3D-рендер Blender)">';
   cover.appendChild(h('div', { class: 'txt' }, [
     h('p', { class: 'book-level', text: 'Квантовая физика · 11 класс' }),
     h('h1', { text: 'От света к устройству материи' }),

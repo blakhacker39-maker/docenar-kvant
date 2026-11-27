@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Галерея разборов — служебная</title>
+<link rel="stylesheet" href="lib/style.css">
+<style>.gg{display:grid;grid-template-columns:repeat(auto-fill,minmax(330px,1fr));gap:10px}.gg figure{margin:0;background:#fff;border:1px solid #D8DED8;border-radius:10px;overflow:hidden}.gg svg{display:block;width:100%;height:auto}.gg figcaption{font-size:12px;padding:4px 8px}</style>
+</head>
+<body>
+<script src="lib/physics.js"></script><script src="lib/core.js"></script><script src="lib/toc.js"></script>
+<script src="lib/steps.js"></script><script src="lib/sc1.js"></script><script src="lib/sc2.js"></script><script src="lib/sc3.js"></script><script src="lib/sc4.js"></script><script src="lib/sc5.js"></script>
+<script>
+/* Служебная страница: каждый шаг каждого разбора в конечном состоянии (k = 1). Не входит в навигацию ресурса. */
+(function () {
+  var only = (location.search.match(/s=([^&]+)/) || [])[1] || '', errs = [];
+  Object.keys(QB.steps).filter(function (id) { return !only || only.split(',').indexOf(id) >= 0; }).forEach(function (id) {
+    var D = QB.steps[id], S = {}; (D.params || []).forEach(function (p) { S[p.k] = p.value; });
+    var sec = document.createElement('section'); sec.innerHTML = '<h3 style="margin:16px 8px 6px">' + id + ' — ' + (D.title || '') + '</h3>'; var g = document.createElement('div'); g.className = 'gg'; sec.appendChild(g); document.body.appendChild(sec);
+    var lo = /lo=1/.test(location.search);
+    if (!lo) D.steps.forEach(function (st, i) {
+      if (st.set) for (var key in st.set) S[key] = st.set[key];
+      var c = { i: i, k: 1, on: function (j) { return j <= i ? 1 : 0; }, time: 1.3, S: S, step: st }, fig = document.createElement('figure'), body = '';
+      try { body = D.right(S, c); if (/NaN|undefined/.test(body)) errs.push(id + ' шаг ' + (i + 1) + ': NaN/undefined'); } catch (e) { errs.push(id + ' шаг ' + (i + 1) + ': ' + e.message); }
+      fig.innerHTML = '<svg viewBox="' + (D.rvb || '0 0 600 400') + '">' + body + '</svg><figcaption>' + (i + 1) + '. ' + st.label + '</figcaption>'; g.appendChild(fig);
+    });
+    if (D.left) [1.3, 3.7].forEach(function (tt) { var c0 = { i: 0, k: 1, on: function () { return 1; }, time: tt, S: S }, f2 = document.createElement('figure'); try { f2.innerHTML = '<svg viewBox="' + (D.lvb || '0 0 600 400') + '">' + D.left(S, c0) + '</svg><figcaption>опыт (левая панель)</figcaption>'; } catch (e) { errs.push(id + ' опыт: ' + e.message); } g.appendChild(f2); });
+  });
+  window.GALLERY = { scenes: Object.keys(QB.steps).length, errs: errs };
+  var p = document.createElement('p'); p.id = 'gal'; p.textContent = 'разборов: ' + Object.keys(QB.steps).length + '; ошибок: ' + errs.length + (errs.length ? ' — ' + errs.join('; ') : ''); document.body.insertBefore(p, document.body.firstChild);
+})();
+</script>
+</body>
+</html>
