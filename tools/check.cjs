@@ -8,7 +8,7 @@ const mode=list.shift()||'data';
 const files={
   data:['source','physics','answers','mentor','metadata'],
   browser:['home','keyboard','routes','opening','reading','laboratory','lab-physics','investigation',
-    'practice','writing','recap','tabs','paper','board','teacher','pilot','gallery','checker','links','orbital','access']
+    'practice','writing','recap','tabs','paper','board','teacher','pilot','gallery','checker','video','links','orbital','access']
 };
 const set=files[mode==='data'?'data':'browser'];
 const variants=list.length?list:set;

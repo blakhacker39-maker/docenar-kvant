@@ -45,11 +45,18 @@ for(const file of pages){
   covers.add(image);
 }
 assert.equal(covers.size,23);
-for(const f of ['Notes','Practice','Answers','Guide','Lessons','Card']){
+for(const f of ['Notes','Practice','Answers','Guide','Lessons','Card','Method']){
   const pdf=fs.readFileSync('downloads/DOCENAR-KVANT-'+f+'.pdf');
   assert.equal(pdf.toString('ascii',0,5),'%PDF-');
   for(const needle of ['127.0.0.1','goto.invalid','localhost'])assert(!pdf.includes(needle),f);
 }
+const mp4=fs.readFileSync('downloads/DOCENAR-KVANT.mp4');
+assert.equal(mp4.toString('ascii',4,8),'ftyp');
+assert(mp4.indexOf('moov')>0&&mp4.indexOf('moov')<mp4.indexOf('mdat'),'Сведения для перемотки должны быть в начале MP4.');
+assert(mp4.length>20000000&&mp4.length<32000000);
+const vtt=fs.readFileSync('downloads/DOCENAR-KVANT.ru.vtt','utf8');
+assert(vtt.startsWith('WEBVTT')&&vtt.includes('00:02:23.')&&vtt.match(/-->/g).length>=32,'Проверьте субтитры');
+check('downloads','cover.jpg');
 execFileSync(process.execPath,['tools/build-index.cjs','--check']);
 execFileSync(process.execPath,['tools/standalone.cjs','downloads/DOCENAR-KVANT.html','--check']);
-console.log(pages.length+' pages, '+covers.size+' covers, 6 PDF, local assets, metadata and portable book verified.');
+console.log(pages.length+' pages, '+covers.size+' covers, 7 PDF, MP4, captions, local assets, metadata and portable book verified.');

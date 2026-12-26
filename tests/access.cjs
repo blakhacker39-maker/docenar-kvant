@@ -24,7 +24,7 @@ require('./browser.cjs')(async({p,l,ev,wait,click,goto,check,goStep,assert,out,a
   await click('.find-trigger');await p.waitForSelector('.find-item');await analyze('search');await p.keyboard.press('Escape');
   await click('.menu-btn');await analyze('menu');await p.keyboard.press('Escape');
   const pages={teacher:['lesson','map','plans','assessment','support','session'],pilot:['trial','in','key','results','review','errors'],
-    about:['passport','files','guidance','data','course','access','models','sources','rights'],gallery:['all','m01']};
+    about:['passport','video','files','guidance','data','course','access','models','sources','rights'],gallery:['all','m01']};
   for(const [name,keys] of Object.entries(pages)){
     await visit(name+'.html');
     for(const key of keys){

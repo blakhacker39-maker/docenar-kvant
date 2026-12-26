@@ -85,6 +85,10 @@ require('./browser.cjs')(async({p,context,goto,click,ev,l,goStep,wait,check,asse
       const r=await context.request.head(root+key);
       assert.equal(r.status(),200);assert(+r.headers()['content-length']>20000);continue;
     }
+    if(key==='downloads/DOCENAR-KVANT.mp4'){
+      const r=await context.request.head(root+key);assert.equal(r.status(),200);
+      assert(+r.headers()['content-length']>1000000);continue;
+    }
     if(/\.txt$/.test(key)){
       const r=await context.request.get(root+key);
       assert.equal(r.status(),200);assert((await r.text()).length>32);continue;

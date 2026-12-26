@@ -71,3 +71,28 @@
 }
 .qr-print {display:none}
 @media print { .qr-print { display:inline } }
+
+.presentation {width:100%;display:block;aspect-ratio:16 / 9;background:#061626;border-radius:18px;max-height:max(240px,69vh)}
+.presentation:focus-visible,.presentation-start:focus-visible {outline-offset:4px}
+.presentation-start {position:relative;width:100%;display:block;background:#061626;border:none;border-radius:18px;color:white;padding:0;overflow:hidden}
+.presentation-start[hidden],.presentation[hidden] {display:none}
+.presentation-start img {display:block;width:100%;height:auto;max-height:max(240px,69vh);object-fit:contain}
+.presentation-start > span {position:absolute;bottom:21%;left:5.5%;display:inline-flex;align-items:center;gap:.54em;padding:.68em 1.2em;border-radius:40px;background:#99f1d9;color:#063632;font-weight:650;font-size:clamp(.94rem,1.6vw,1.12rem);min-height:44px}
+.presentation-start:hover > span {background:white}
+.video-chapters button[aria-current] {background:#e2f6ef;border-color:#148372}
+@media (max-width:660px) {
+  .presentation-start {border-radius:12px}
+  .presentation-start > span {position:static;margin:.22rem 0 .86rem}
+}
+.video-chapters {display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,228px),1fr));gap:.5rem}
+.video-chapters button {display:flex;align-items:center;gap:.64rem;text-align:left;font-size:.93rem;color:var(--ink);line-height:1.23;min-height:50px;border:1px solid var(--line);background:#fff;border-radius:10px;padding:.74rem .81rem}
+.video-chapters span {color:#076d60;font-weight:600;min-width:3.58ch;font-size:.91rem;font-variant-numeric:tabular-nums}
+.video-chapters button:hover {border-color:var(--teal);background:#eefaf6}
+.video-chapters button:active {background:#daf3ed}
+.video-status:empty {display:none}
+[data-panel=video] .guide-inside div+div {padding-top:1.1rem}
+[data-panel=video] .guide-inside h3 {font-size:1.03rem;margin-bottom:.38rem}
+@media (max-width:540px){
+  .presentation{border-radius:12px}
+  [data-panel=video] .guide-title .btn{font-size:.92rem}
+}

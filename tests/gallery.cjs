@@ -34,14 +34,20 @@ require('./browser.cjs')(async({goto,p,ev,wait,state,store,l,click,width,shot,ch
   assert.equal(frames,125);assert.deepEqual(await state(),baseline);
   await goto('gallery.html?s=photo1&lo=1');assert.equal(await l('.diagram-pair').getAttribute('data-show'),'left');
   await goto('about.html');await shot('about',true);
-  for (let k of ['passport','files','course','models','guidance','access','data','sources','rights']){
+  for (let k of ['passport','files','video','course','models','guidance','access','data','sources','rights']){
     await ev(k=>location.hash=k,k);await wait(k=>document.querySelector('[data-panel]')?.dataset.panel===k,k);
     await ev(()=>document.querySelectorAll('main details').forEach(d=>d.open=true));
     await check(k);assert.equal(await l('main h2').count(),1);
+    if(k==='video'){
+      assert.equal(await l('video').getAttribute('preload'),'none');
+      assert.equal(await l('video track').getAttribute('kind'),'captions');
+      assert.equal(await l('.video-chapters button').count(),9);
+      await shot('video',true);continue;
+    }
     if(k==='files'){
-      assert.equal(await l('.book-download').count(),5);
+      assert.equal(await l('.book-download').count(),6);
       await ev(()=>QB.pref('teach',true));await wait(()=>document.querySelector('.book-answers a'));
-      assert.equal(await l('.book-download').count(),6);await shot('downloads',true);
+      assert.equal(await l('.book-download').count(),7);await shot('downloads',true);
       await ev(()=>QB.pref('teach',false));await wait(()=>document.querySelector('.book-answers p'));
       continue;
     }
@@ -51,5 +57,5 @@ require('./browser.cjs')(async({goto,p,ev,wait,state,store,l,click,width,shot,ch
   await ev(()=>location.hash='access');await wait(()=>document.querySelector('[data-panel]')?.dataset.panel==='access');
   await click('main .guide-panel button');assert(await l('dialog').isVisible());await p.keyboard.press('Escape');
   await check();
-  console.log('22 models, 125 frames, shared state untouched, 9 sections');
+  console.log('22 models, 125 frames, shared state untouched, 10 sections');
 });
