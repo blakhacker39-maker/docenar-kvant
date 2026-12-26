@@ -1,0 +1,64 @@
+.gallery { max-width:1230px; margin:auto; padding:1.1rem var(--gutter) 4rem; outline:none }
+.gallery:focus-visible { outline:none }
+.gallery h1 { margin:0; font-size:clamp(1.6rem,3vw,2.48rem) }
+.gallery-catalogue { padding-top:1.15rem }
+.gallery-info { margin:.7rem 0 1.25rem; color:var(--ink2); max-width:62ch }
+.gallery-filters { margin:1rem 0 1.4rem }
+.gallery-filters .chip:not([aria-pressed=true]) { background:#fff; border-color:#cbd9e3; border-width:1px; border-style:solid }
+.scene-grid { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:1.18rem; margin:1.2rem 0 }
+.model-card { text-decoration:none; display:block; background:white; color:var(--ink); border-radius:16px; border:1px solid var(--line); overflow:hidden }
+.model-card:hover { box-shadow:var(--shadow); border-color:#9fbbcc; transform:translateY(-2px) }
+.model-poster { position:relative; background:var(--night) }
+.model-poster .ico { display:grid; place-items:center; color:white; background:rgba(3,22,41,.66); border:1px solid rgba(255,255,255,.58); width:1.85rem; height:1.85rem; border-radius:50%; position:absolute; right:12px; top:12px; font-size:1rem }
+.model-card:hover .ico { background:var(--aqua); color:#092434; border-color:transparent }
+.model-poster img { display:block; width:100%; height:auto; aspect-ratio:1000/640 }
+.model-name { padding:1rem 1.1rem 1.18rem }
+.model-name small { font-size:.84rem; color:var(--ink2); font-weight:520 }
+.model-name h2 { margin:.36rem 0 0; font-size:1.12rem; line-height:1.26; letter-spacing:-.03em }
+.model-tools,.model-tools nav,.gallery-heading,.more-models { display:flex; align-items:center; justify-content:space-between; gap:.46rem 1rem; flex-wrap:wrap }
+.model-tools nav { flex-wrap:nowrap; gap:.5rem }
+.model-tools nav span:not(.ico) { color:var(--ink2); font-size:.89rem; font-variant-numeric:tabular-nums }
+.model-tools nav .icon-button { background:white; border:1px solid var(--line) }
+.model-tools nav .icon-button:hover { background:#e9f2f6 }
+.model-tools button.icon-button:disabled { opacity:.48 }
+.gallery-heading { margin:.95rem 0 1.3rem }
+.gallery .lesson-key.card { background:#10304b; color:white; padding:1.6rem; border-radius:16px }
+.gallery .lesson-key p { max-width:72ch }
+.gallery .lesson-key h2:not(:first-child) { margin-top:1.22rem }
+.more-models { justify-content:flex-start; gap:.65rem 1.4rem }
+@media(max-width:1050px){ .scene-grid {grid-template-columns:repeat(3,minmax(0,1fr))} }
+@media(max-width:780px){
+  .scene-grid {grid-template-columns:repeat(2,minmax(0,1fr));gap:.85rem}
+  .model-name {padding:.8rem}
+  .gallery-heading {margin:.9rem 0}
+}
+@media(max-width:550px){
+  .gallery {padding-top:.65rem}
+  .gallery-filters {gap:.44rem}
+  .gallery-filters .chip {font-size:.82rem; min-height:41px; padding:7px 12px}
+  .scene-grid {gap:.62rem}
+  .model-card {border-radius:12px}
+  .model-name {padding:.65rem .7rem .92rem}
+  .model-name h2 {font-size:1rem;overflow-wrap:anywhere}
+  .model-name small {font-size:.79rem}
+  .model-poster .ico {font-size:.87rem;width:1.4rem;height:1.4rem;right:6px;top:6px}
+  .gallery-heading {display:grid; grid-template-columns:1fr auto; gap:.73rem}
+  .gallery-heading .btn {padding:.58rem; font-size:.88rem}
+  .gallery-heading h1 {font-size:1.32rem}
+  .model-tools nav {gap:.25rem}
+  .gallery .lesson-key.card {padding:1.1rem}
+}
+@media(max-width:395px) {
+  .model-name h2 {font-size:.93rem}
+  .gallery-heading {display:flex}
+  .model-tools {gap:.4rem}
+  .model-tools nav span:not(.ico) {font-size:.79rem}
+  .gallery-heading .btn {min-height:42px}
+}
+@media print {
+  .gallery {width:100%;max-width:none;padding:0}
+  .gallery-page .gallery .lesson-key.card {background:white;color:black;border:0}
+  .gallery-page .lesson-key h2 {color:black}
+  .scene-grid {grid-template-columns:repeat(3,1fr)}
+  .model-card {break-inside:avoid}
+}

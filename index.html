@@ -5,134 +5,43 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>DOCENAR • КВАНТ. От света к устройству материи — интерактивный ресурс</title>
 <link rel="canonical" href="https://blakhacker39-maker.github.io/docenar-kvant/index.html">
-<meta property="og:title" content="DOCENAR • КВАНТ — От света к устройству материи">
-<meta property="og:description" content="22 интерактивных занятия по квантовой и ядерной физике для 11 класса: симуляции, задачи и самопроверка.">
+<meta name="description" content="Интерактивный иллюстрированный ресурс по квантовой физике для XI класса: 4 модуля, 22 занятия с моделями и заданиями, материалы для преподавателя.">
+<meta property="og:title" content="DOCENAR • КВАНТ. От света к устройству материи — интерактивный ресурс">
+<meta property="og:description" content="Интерактивный иллюстрированный ресурс по квантовой физике для XI класса: 4 модуля, 22 занятия с моделями и заданиями, материалы для преподавателя.">
+<meta property="og:site_name" content="DOCENAR Квант">
+<meta property="og:locale" content="ru_BY">
+<meta property="og:url" content="https://blakhacker39-maker.github.io/docenar-kvant/index.html">
 <meta property="og:type" content="website">
 <meta property="og:image" content="https://blakhacker39-maker.github.io/docenar-kvant/assets/images/og-kvant.png">
-<meta name="description" content="Интерактивный иллюстрированный ресурс по квантовой физике для XI класса: 22 учебных модуля с моделями, заданиями и материалами для преподавателя.">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Квант. От света к устройству материи. Опыт со светом.">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="stylesheet" href="lib/style.css">
+<link rel="preload" href="assets/fonts/golos-text-cyrillic-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/golos-text-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/golos-text-cyrillic-500-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/golos-text-latin-500-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/golos-text-cyrillic-600-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" as="image" type="image/webp" imagesrcset="assets/images/source-violet-768.webp 768w, assets/images/source-violet.webp 1440w" imagesizes="(max-width:765px) min(90vw,375px), min(48vw,640px)" fetchpriority="high">
+<link rel="stylesheet" href="lib/interface.css">
+<link rel="stylesheet" href="lib/home.css">
+<link rel="preload" href="assets/fonts/pt-serif-cyrillic-400-italic.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/golos-text-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" as="image" type="image/webp" imagesrcset="assets/images/topic-1-sm.webp 1x, assets/images/topic-1.webp 2x" fetchpriority="low">
+<link rel="preload" as="image" type="image/webp" imagesrcset="assets/images/topic-2-sm.webp 1x, assets/images/topic-2.webp 2x" fetchpriority="low">
+<link rel="preload" as="image" type="image/webp" imagesrcset="assets/images/topic-3-sm.webp 1x, assets/images/topic-3.webp 2x" fetchpriority="low">
+<link rel="preload" as="image" type="image/webp" imagesrcset="assets/images/topic-4-sm.webp 1x, assets/images/topic-4.webp 2x" fetchpriority="low">
 <link rel="icon" href="assets/images/favicon.svg">
 <link rel="apple-touch-icon" href="assets/images/apple-touch-icon.png">
-<meta name="theme-color" content="#1E2E35">
+<meta name="theme-color" content="#0b1b33">
 </head>
 <body>
 <noscript><div style="padding:2rem;max-width:60ch;margin:auto"><h1>DOCENAR • КВАНТ</h1><p>Интерактивному ресурсу нужен включённый JavaScript. Все файлы лежат локально, интернет не требуется.</p></div></noscript>
-<script src="lib/gsap.min.js"></script>
-<script src="lib/physics.js"></script>
-<script src="lib/core.js"></script>
-<script src="lib/toc.js"></script>
-<script src="lib/art.js"></script>
-<script>
-(function () {
-  var h = QB.h, T = QB.TOC, all = QB.store.all();
-  QB.topbar('Интерактивный ресурс · XI класс · базовый уровень');
-  var main = h('main', { class: 'wrap', id: 'main' });
-  document.body.appendChild(main);
-
-  var last = all.last && T.byId[all.last.m] ? all.last : null;
-  var first = T.list[0];
-  var entry = last ? 'modules/' + last.m + '.html#' + last.s : 'modules/' + first.id + '.html#hook';
-  var cover = h('section', { class: 'cover book-cover' });
-  var illustration = h('div', { class: 'cover-art' });
-  illustration.innerHTML = '<img class="blender-cover" src="assets/images/cover-prism.webp" width="1280" height="860" alt="Оптическая призма, дисперсия света и атомные орбитали">';
-  cover.appendChild(h('div', { class: 'txt' }, [
-    h('p', { class: 'book-level', text: 'Квантовая физика · 11 класс' }),
-    h('h1', { text: 'От света к устройству материи' }),
-    h('p', { text: 'Почему свет выбивает электроны из металла? Начните с прогноза, а затем проверьте его в опыте.' }),
-    h('div', { class: 'row' }, [
-      h('a', { class: 'btn pri', href: entry, text: last ? 'Продолжить занятие ' + T.byId[last.m].n : 'Начать первое занятие' }),
-      h('a', { class: 'btn', href: '#map', text: 'Выбрать тему' })
-    ]),
-    last ? h('small', { text: T.byId[last.m].title + ' · ' + (QB.STEPS.find(function (step) { return step[0] === last.s; }) || ['', 'Вопрос'])[1] }) : null,
-    h('a', { class: 'book-byline', href: 'about.html', text: 'Автор — Слепенчук Илья Олегович' })
-  ]));
-  cover.appendChild(illustration);
-  main.appendChild(cover);
-
-  var resources = h('nav', { class: 'book-links', 'aria-label': 'О пособии и помощь' }, [
-    h('a', { href: '#about', text: 'Цель и задачи' }),
-    h('a', { href: 'teacher.html', text: 'Преподавателю' }),
-    h('a', { href: '#help', text: 'Как пользоваться' })
-  ]);
-  main.appendChild(resources);
-  /* журнал исследователя */
-  var counts = {}, total = 0; Object.keys(QB.BADGES).forEach(function (k) { counts[k] = 0; });
-  T.list.forEach(function (m) { var b = (all.mods[m.id] || {}).badges || {}; Object.keys(b).forEach(function (k) { if (k in counts) { counts[k]++; total++; } }); });
-  var doneMods = T.list.filter(function (m) { return QB.progress(m.id) === 1; }).length;
-  if (total || doneMods) main.appendChild(h('section', { class: 'card story', 'aria-label': 'Журнал исследователя' }, [
-    h('h4', { text: 'Журнал исследователя' }),
-    h('p', { text: 'Занятий пройдено полностью — ' + doneMods + ' из ' + T.list.length + '.' }),
-    h('div', { class: 'badges' }, Object.keys(QB.BADGES).map(function (k) { return h('div', { class: 'badge' + (counts[k] ? ' on' : ''), title: QB.BADGES[k][1] }, [h('b', { text: counts[k] ? '×' + counts[k] : '○' }), h('span', { text: QB.BADGES[k][0] })]); }))
-  ]));
-
-  /* закладки */
-  if (all.bm.length) main.appendChild(h('section', { class: 'card', 'aria-label': 'Закладки' }, [h('h4', { text: 'Мои закладки' }), h('div', { class: 'row' }, all.bm.filter(function (id) { return T.byId[id]; }).map(function (id) { return h('a', { class: 'btn sm', href: 'modules/' + id + '.html', text: '★ ' + T.byId[id].n + '. ' + T.byId[id].title }); }))]));
-
-  /* карта */
-  var map = h('section', { id: 'map', 'aria-label': 'Карта ресурса' });
-  map.appendChild(h('h2', { text: 'Занятия по темам' }));
-  T.parts.forEach(function (p, i) {
-    var ms = T.list.filter(function (m) { return m.part === i + 1; });
-    var group = h('details', { class: 'topic-group', open: last ? T.byId[last.m].part === i + 1 : false });
-    group.appendChild(h('summary', {}, [h('span', { text: p.title }), h('small', { text: 'Занятия ' + ms[0].n + '–' + ms[ms.length - 1].n })]));
-    map.appendChild(group);
-    group.appendChild(h('div', { class: 'grid' }, ms.map(function (m) {
-      var pr = QB.progress(m.id), a = h('a', { class: 'mc', href: 'modules/' + m.id + '.html' });
-      var th = h('div', { class: 'th' }); th.innerHTML = QB.art.thumb(m); a.appendChild(th);
-      if (all.bm.indexOf(m.id) >= 0) a.appendChild(h('span', { class: 'bm', text: '★ закладка' }));
-      a.appendChild(h('div', { class: 'bd' }, [h('span', { class: 'no', text: 'Занятие ' + m.n + (pr === 1 ? ' · пройдено' : pr > 0 ? ' · начато' : '') }), h('h3', { text: m.title }), h('p', { text: m.program.split(' · ').pop() }),
-        h('div', { class: 'bar', role: 'progressbar', 'aria-valuemin': 0, 'aria-valuemax': 100, 'aria-valuenow': Math.round(pr * 100), 'aria-label': 'Прогресс' }, h('i', { style: 'width:' + pr * 100 + '%' }))]));
-      return a;
-    })));
-  });
-  main.appendChild(map);
-  var help = h('details', { class: 'topic-group', id: 'help' }, [
-    h('summary', { text: 'Как пользоваться ресурсом' }),
-    h('div', { class: 'book-method' }, [
-      h('ol', {}, [
-        h('li', { text: 'Нажмите «Начать первое занятие» или выберите тему в оглавлении.' }),
-        h('li', { text: 'Прочитайте вопрос и сохраните прогноз. Кнопка справа внизу ведёт к следующему шагу, а список шагов позволяет вернуться к любому из них.' }),
-        h('li', { text: 'В «Исследовании» меняйте условия опыта и сравните результат с прогнозом. Для пошагового показа нажмите «Смотрю объяснение».' }),
-        h('li', { text: 'В «Проверке» ответьте на семь заданий и прочитайте пояснения. Затем решите новую задачу. Вернувшись на главную, вы сможете продолжить с последнего шага в том же браузере.' })
-      ]),
-      h('a', { href: 'teacher.html#demo', text: 'Как показать фотоэффект на уроке за 10 минут' })
-    ])
-  ]);
-  main.appendChild(help);
-
-  var program = h('details', { class: 'topic-group program-details', id: 'program' }, [
-    h('summary', { text: 'Цель, задачи и учебная программа' }),
-    h('div', { class: 'book-method' }, [
-      h('h3', { id: 'about', text: 'Цель и задачи' }),
-      h('p', { text: 'Электронный образовательный ресурс дополняет учебники по физике для XI класса. Его цель — помочь учащимся XI класса и колледжей объяснять квантовые явления с помощью схем, интерактивных моделей и заданий для самоконтроля.' }),
-      h('ul', {}, ['Объяснять квантовые явления по схемам и кратким конспектам.', 'Формулировать прогноз и проверять его на модели.', 'Применять изученное в новой задаче и проверять себя по пояснениям.'].map(function (task) { return h('li', { text: task }); })),
-      h('h3', { id: 'structure', text: 'Как проходит занятие' }),
-      h('p', { text: 'За 45 минут учащийся проходит семь шагов. Можно работать самостоятельно или вместе с преподавателем.' }),
-      h('ol', { class: 'stepmap' }, QB.STEPS.map(function (step) { return h('li', {}, [h('b', { text: step[1] }), h('span', { text: step[2] })]); })),
-      h('h3', { text: 'Распределение часов' }),
-      h('p', {}, [h('a', { href: 'https://adu.by/images/2025/08/12/Fizika-10-11.pdf', text: 'Учебная программа по учебному предмету «Физика» для X–XI классов (базовый уровень)' }), '. Утверждена постановлением Министерства образования Республики Беларусь от 29.07.2025 № 132. В ресурсе представлены темы 5–8 для XI класса.']),
-      h('table', { class: 't' }, [h('thead', {}, h('tr', {}, [h('th', { text: 'Тема' }), h('th', { text: 'Часы' })])),
-        h('tbody', {}, T.parts.map(function (p) { return h('tr', {}, [h('td', { text: p.title }), h('td', { text: p.hours })]); })),
-        h('tfoot', {}, h('tr', {}, [h('th', { text: 'Всего' }), h('td', { text: T.parts.reduce(function (sum, p) { return sum + p.hours; }, 0) })]))]),
-      h('p', { text: 'Деление на 22 занятия авторское. Преподаватель соотносит занятия с календарно-тематическим планом своей группы.' }),
-      h('a', { href: 'teacher.html', text: 'Сценарии уроков и материалы преподавателя' })
-    ])
-  ]);
-  main.appendChild(program);
-  function openSection(hash) {
-    if (hash === '#help') help.open = true;
-    else if (['#program', '#about', '#structure'].indexOf(hash) >= 0) program.open = true;
-    else return;
-    document.querySelector(hash).scrollIntoView();
-  }
-  resources.querySelectorAll('a[href^="#"]').forEach(function (link) {
-    link.addEventListener('click', function () { openSection(link.hash); });
-  });
-  window.addEventListener('hashchange', function () { openSection(location.hash); });
-  openSection(location.hash);
-  main.appendChild(h('p', { class: 'cover-author', html: '<b>Слепенчук Илья Олегович</b>, преподаватель физики<br>УО «Гомельский государственный автомеханический колледж» · Гомель, 2026<br>Образовательный проект для конкурса «Компьютер. Образование. Интернет»' }));
-  QB.footer();
-})();
-</script>
+<script defer src="lib/physics.js"></script>
+<script defer src="lib/core.js"></script>
+<script defer src="lib/toc.js"></script>
+<script defer src="lib/navigation.js"></script>
+<script defer src="lib/home.js"></script>
 </body>
 </html>

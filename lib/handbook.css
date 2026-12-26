@@ -1,0 +1,178 @@
+/* Преподавателю, апробация, описание ресурса */
+.guide-layout {
+  width:min(100%,var(--max)); margin:0 auto; padding:clamp(1.6rem,3vw,3rem) var(--gutter) 4rem;
+  display:grid; grid-template-columns: minmax(206px,19.5%) minmax(0,1fr); gap:clamp(1.5rem,4vw,5.5rem);
+}
+.guide-rail { position:sticky; top:calc(var(--bar) + 2.5rem); max-height:calc(100vh - var(--bar) - 3.5rem); overflow:auto; scrollbar-width:thin; padding:4px }
+.guide-rail h1 { font-size:1.28rem; margin-bottom:1.12rem; letter-spacing:-.024em; text-align:left }
+.guide-tabs { display:grid; gap:.17rem }
+.guide-tab,.open-contents { display:flex; align-items:center; gap:.7rem; min-height:46px; color:var(--ink); font-weight:520; font-size:.94rem; padding:.72rem; text-decoration:none; line-height:1.28; border-radius:10px }
+.guide-tab:hover,.open-contents:hover { background:#e8edf3 }
+.guide-tab[aria-current] { background:var(--night); color:#fff }
+.guide-tab[aria-current] .ico { color:var(--aqua) }
+.guide-tab .ico:nth-of-type(2) { margin-left:auto; opacity:.65 }
+.guide-toolbar:not(:empty) { margin-top:1.12rem; padding:.85rem .7rem; border-top:1px solid var(--line) }
+.open-contents { display:none; border:1px solid var(--line); background:white }
+.guide-body { min-width:0; outline:none; overflow-wrap:anywhere }
+.guide-body:focus-visible { outline:none }
+.guide-stack { display:grid; grid-template-columns:minmax(0,1fr); gap:1.18rem }
+.guide-actions,.guide-title,.plan-bar { display:flex; flex-wrap:wrap; align-items:center; gap:.57rem 1.17rem }
+.guide-actions { margin-top:1.12rem }
+.guide-stack>.guide-actions { margin:.2rem 0 }
+.guide-title { justify-content:space-between }
+.guide-title h2 { margin:0 }
+.guide-stack>p,.guide-stack p:last-child { margin-bottom:0 }
+.guide-stack h3 { font-size:1.37rem; margin:0 0 .9rem }
+.guide-stack h4 { margin-top:1.1rem; font-size:1.03rem }
+.guide-count,.guide-deck,.part-plans .class-card span,.result-grid dt { color:var(--ink2) }
+.guide-count { font-size:.915rem }
+.guide-list { padding-left:1.2rem; margin:0 0 .84rem }
+.guide-list li { padding-left:.25rem }
+.guide-list li:not(:first-child) { margin-top:.48rem }
+.guide-list li::marker { color:var(--teal-d); font-weight:650 }
+.guide-list:last-child { margin:0 }
+.guide-panel,.guide-detail { min-width:0; margin:0; background:var(--panel); border:1px solid var(--line); border-radius:var(--r); padding:clamp(1.4rem,2.4vw,2.4rem) }
+.guide-detail { padding:0 }
+.guide-detail summary { list-style:none; display:flex; align-items:center; justify-content:space-between; gap:.9rem; padding:1rem 1.38rem; font-size:1.04rem; font-weight:620; color:var(--ink); cursor:pointer; line-height:1.34 }
+.guide-detail summary::-webkit-details-marker { display:none }
+.guide-detail summary::after { content:"+"; font-size:1.5rem; color:var(--teal); font-weight:520; line-height:1 }
+.guide-detail[open] summary::after { content:"−" }
+.guide-detail summary:hover { color:var(--teal-d) }
+.guide-inside { padding:0 1.38rem 1.23rem }
+.guide-hero { --art:54%; isolation:isolate; position:relative; background:#071629; color:white; overflow:hidden; border-radius:22px; align-content:center }
+.guide-hero .plan-cover { position:absolute; top:0; right:0; width:var(--art); height:100%; object-fit:cover; z-index:-2 }
+.guide-hero::before { content:""; position:absolute; inset:0; z-index:-1; background:linear-gradient(90deg,#08192f 0%,#08192f 42%,#08192fe8 50%,#08192f36 72%,transparent 100%) }
+.hero-title { position:relative; padding:clamp(1.6rem,3vw,2.75rem); width:69% }
+.guide-kicker { color:var(--aqua); font-size:.86rem; font-weight:580; display:block; margin-bottom:1rem }
+.hero-title h2 { color:#fff; font-size:clamp(1.9rem,3vw,2.6rem); line-height:1.08; margin-bottom:.4em }
+.hero-title p { color:#e5ebf4; max-width:44ch; line-height:1.54 }
+.guide-hero .btn { color:#052b32; background:var(--aqua); border-color:transparent }
+.guide-hero .btn:hover { background:#b0fcec }
+.guide-hero .link-btn { color:#f6f8fb }
+.plan-duration { display:flex; align-items:stretch; background:#e1e7ed; padding:4px; border-radius:12px; gap:.15rem; margin-right:auto }
+.plan-duration a { color:var(--ink2); display:flex; align-items:center; justify-content:center; padding:.63rem 1.25rem; text-align:center; line-height:1.22; font-size:.92rem; font-weight:580; border-radius:9px; text-decoration:none }
+.plan-duration a:hover { color:var(--teal-d) }
+.plan-duration a[aria-current] { background:white; color:var(--ink); box-shadow:0 2px 4px rgba(32,55,81,.09) }
+.plan-note { display:flex; gap:.61rem; font-size:.89rem; align-items:flex-start; color:var(--ink2); padding:0 .2rem }
+.plan-note p { max-width:none }
+.plan-note .ico { margin-top:.16rem; color:var(--teal-d) }
+.plan-steps { max-width:none; margin:0; padding:0; list-style:none; counter-reset:period }
+.plan-steps li { display:grid; grid-template-columns:6.3rem minmax(0,1fr) auto; gap:1.4rem; border-top:1px solid var(--line); padding:1.45rem 0; position:relative; counter-increment:period }
+.plan-steps li:last-child { padding-bottom:0 }
+.plan-steps .plan-at { font-variant-numeric:tabular-nums; color:var(--teal-d); font-size:.94rem; font-weight:650; line-height:1.4; white-space:nowrap; padding-top:.1rem }
+.plan-steps h4 { color:var(--ink); margin:0 0 .4em; font-size:1.16rem; line-height:1.25 }
+.plan-steps p { font-size:.97rem; max-width:58ch }
+.plan-steps .link-btn { align-self:start; padding:0; margin:-.48rem 0; font-size:.85rem; white-space:nowrap }
+.guide-filter { display:grid; gap:.48rem }
+.guide-filter label { font-weight:570; font-size:.92rem }
+.guide-search { background:#fff; border:1px solid #a7bac8; border-radius:10px; font-size:1rem; padding:.82rem 1rem; width:100%; min-width:0; color:var(--ink) }
+.part-plans { margin-top:.25rem }
+.class-grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(min(100%,360px),1fr)); gap:.72rem }
+.class-card { display:flex; align-items:center; gap:1rem; border:1px solid var(--line); background:#fff; border-radius:14px; padding:.65rem 1rem .65rem .65rem; color:var(--ink); text-decoration:none; font-size:1.02rem; line-height:1.25 }
+.class-card img { width:23%; max-width:92px; aspect-ratio:1.2; height:auto; object-fit:cover; flex:none; border-radius:8px }
+.class-card span { display:block; margin-bottom:.3rem; font-size:.82rem }
+.class-card b { font-weight:620 }
+.class-card .ico { margin-left:auto; color:var(--teal) }
+.class-card:hover { border-color:var(--teal); box-shadow:var(--shadow) }
+.program-topic { border-top:1px solid var(--line); padding:1.1rem 0 }
+.program-topic:last-child { padding-bottom:0 }
+.program-topic .link-btn { text-align:left; font-size:1.11rem; font-weight:630 }
+.program-topic details { border:0; background:var(--paper); margin:.7rem 0 0; border-radius:9px }
+.program-topic summary { font-size:.9rem; padding:.65rem 1rem; font-weight:560 }
+.program-topic .guide-inside { padding:.4rem 1rem 1rem; font-size:.93rem }
+.assessment-levels { display:grid; grid-template-columns:auto minmax(0,1fr); gap:.85rem; margin:1.3rem 0; align-items:start }
+.assessment-levels dt { background:var(--night); color:#fff; font-weight:650; align-self:start; display:grid; place-items:center; width:2rem; height:2rem; border-radius:50% }
+.assessment-levels dd, .result-grid dd { margin:0 }
+.session-topic .link-btn { font-size:1.22rem; font-weight:630; text-align:left }
+.result-grid { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:1.1rem 1rem; margin:.9rem 0 }
+.result-grid dt { font-size:.86rem; line-height:1.24; margin-bottom:.25rem }
+.result-grid dd { font-weight:620; font-size:1.14rem }
+@media(max-width:1150px) {
+  .plan-duration a { padding-inline:.89rem }
+  .plan-steps li { grid-template-columns:5.65rem minmax(0,1fr) auto; gap:.9rem }
+  .guide-layout { gap:2rem }
+}
+@media(max-width:980px) {
+  .guide-layout { display:block; padding-top:1rem }
+  .guide-rail { display:flex; flex-wrap:wrap; gap:.45rem 1rem; align-items:center; justify-content:space-between; position:relative; top:auto; max-height:none; height:auto; margin-bottom:.9rem; overflow:visible; padding:0 }
+  .guide-rail h1 { font-size:1.2rem; margin:0 }
+  .guide-rail .guide-tabs,.guide-toolbar { display:none }
+  .open-contents { display:flex; padding:.65rem .9rem; color:var(--teal-d) }
+}
+@media(max-width:760px) {
+  .hero-title { width:77% }
+  .guide-hero::before { background:linear-gradient(90deg,#08192f 37%,#08192fd4 60%,#08192f30 96%) }
+  .result-grid { grid-template-columns:repeat(2,minmax(0,1fr)) }
+  .plan-steps li { grid-template-columns: minmax(0,1fr) auto; gap:.4rem 1rem; align-items:center; padding:1.15rem 0 }
+  .plan-steps li>div { grid-column:1/-1; grid-row:2 }
+  .plan-steps .link-btn { grid-column:2; min-height:44px }
+  .plan-steps .plan-at { padding:0 }
+  .plan-duration { flex:1 0 100%; margin-bottom:.08rem }
+  .plan-duration a { flex:1 1 50%; min-height:44px; padding-inline:.3rem }
+  .plan-bar { justify-content:space-between; gap:.17rem .4rem; margin-bottom:-.68rem }
+}
+@media(max-width:580px) {
+  .guide-rail { display:grid; grid-template-columns:minmax(0,1fr); gap:.8rem }
+  .open-contents { text-align:left; width:100%; min-width:0 }
+  .open-contents .ico:last-child { margin-left:auto }
+  .guide-stack { gap:.9rem }
+  .guide-stack h3 { font-size:1.23rem }
+  .guide-panel { padding:1.15rem 1.08rem }
+  .guide-detail summary { padding:.95rem 1rem }
+  .guide-inside { padding:0 1rem 1rem }
+  .guide-hero { background:#08192f; border-radius:16px }
+  .guide-hero .plan-cover { width:100%; height:clamp(150px,52vw,236px); position:relative; display:block; object-fit:cover; right:auto; top:auto; margin:0 }
+  .guide-hero::before { background:linear-gradient(180deg,transparent 52%,#08192f 99%); height:clamp(150px,52vw,236px) }
+  .hero-title { padding:0 1.16rem 1.15rem; width:100%; margin-top:-.8rem }
+  .hero-title h2 { font-size:1.77rem }
+  .hero-title p { font-size:.947rem }
+  .guide-kicker { margin-bottom:.62rem }
+  .hero-title .guide-actions { gap:.42rem .9rem }
+  .hero-title .btn { width:100% }
+  .hero-title .link-btn { margin:auto }
+  .class-card { gap:.74rem; padding-right:.7rem }
+  .guide-note { gap:.4rem }
+}
+@media(max-width:365px) {
+  .plan-duration a { font-size:.84rem }
+  .plan-bar .link-btn { font-size:.84rem }
+  .guide-panel { padding:1rem }
+  .class-card { font-size:.945rem }
+}
+@page { size:A4; margin:15mm 16mm 16mm }
+@media print {
+  html,html.proj { --fs:10.5pt; font-size:10.5pt }
+  body.handbook { color:#0a1725; line-height:1.38; font-size:10.5pt; background:#fff }
+  .guide-body { color:#0a1725 }
+  .guide-body::before { content:"DOCENAR   /   КВАНТ                                      Физика · XI класс"; white-space:pre; display:block; font-size:9pt; font-weight:670; border-bottom:1pt solid #637284; padding:0 0 5pt; margin:0 0 12pt }
+  .guide-layout,.guide-stack { padding:0; margin:0; display:block; width:100% }
+  .guide-title,.guide-hero { display:block; color:#0a1725; background:none; margin-bottom:.8rem; border-radius:0; overflow:visible }
+  .guide-hero .plan-cover,.guide-hero::before,.guide-detail summary::after,.class-card .ico,.guide-stack .ico,.plan-bar { display:none }
+  .hero-title { padding:0; width:auto; margin:0 }
+  .guide-hero h2,.guide-hero p,.guide-kicker { color:inherit; max-width:none }
+  .guide-kicker { margin:0 0 .32rem; font-weight:540 }
+  .guide-title h2,.guide-hero h2 { font-size:18pt; margin:.4rem 0 }
+  .guide-panel,.guide-detail { padding:0; border:0; margin:1rem 0; box-shadow:none }
+  .guide-detail summary { display:block; padding:0; margin:0 0 .58rem }
+  .guide-inside { padding:0 }
+  .guide-detail summary,.guide-stack h3 { font-size:12pt; font-weight:660; margin-bottom:.42rem; line-height:1.28; break-after:avoid }
+  .guide-stack h4 { color:inherit; font-size:11pt; margin:.65rem 0 .36rem; break-after:avoid }
+  .guide-actions,.plan-steps li,.guide-list li,.guide-stack summary,.class-card,.program-topic,.result-grid { break-inside:avoid }
+  .plan-steps li { display:block; padding:.75rem 0; border-top:1px solid #d3dbe1 }
+  .plan-steps li h4 { margin:0 0 .33rem }
+  .plan-steps .plan-at { display:block; float:right; color:#0a1725 }
+  .guide-stack p,.plan-steps p,.guide-stack li,.guide-count { color:inherit; max-width:none; font-size:10.5pt; line-height:1.34 }
+  .guide-list li:not(:first-child) { margin-top:.2rem }
+  .guide-stack>p { margin-bottom:.78rem }
+  .guide-stack .class-grid { display:block }
+  .class-card { padding:.45rem 0; margin:0; border-radius:0; border:none; border-top:1px solid var(--line) }
+  .class-card img { display:none }
+  .class-card span { display:inline-block; margin:0 1rem 0 0 }
+  .program-topic .guide-detail { background:transparent; margin:.15rem 0 0 }
+  .program-topic .guide-inside { padding:0 }
+  .program-topic .link-btn { min-height:0; text-decoration:none; color:#0a1725 }
+  .program-topic summary { padding:0; margin-bottom:0 }
+  .guide-stack .link-btn { color:#0a1725; font-size:1rem }
+  .assessment-levels dt { background:none; border:1px solid #1b2c42; color:#0b1b33 }
+  .result-grid { grid-template-columns:repeat(4,1fr) }
+}

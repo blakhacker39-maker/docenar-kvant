@@ -1,0 +1,53 @@
+.paper-label { display:flex; gap:.5rem 1.4rem; align-items:center; flex-wrap:wrap; background:#e0eeef; color:#134343; padding:1.08rem 1.38rem; border-radius:14px }
+.paper-label b { margin-right:auto }
+.paper-issues { list-style:decimal; max-width:none; margin:0; padding:0; counter-reset:problem }
+.paper-issues>li { background:white; border-radius:14px; border:1px solid var(--line); margin-bottom:.8rem; padding:1.4rem 1.4rem 1.4rem 4.15rem; position:relative; list-style:none; counter-increment:problem }
+.paper-issues>li::before { content:counter(problem); position:absolute; top:1.25rem; left:1.22rem; display:grid; place-items:center; font-weight:610; color:white; background:var(--night); width:2rem; height:2rem; border-radius:50% }
+.paper-issues p { font-weight:580; line-height:1.44; max-width:66ch; margin-bottom:.8rem }
+.options-print { padding:0; list-style:none; display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:.46rem 1.2rem }
+.options-print li { display:flex; align-items:baseline; gap:.55rem; font-size:.935rem; line-height:1.4 }
+.options-print b { color:var(--teal) }
+.pilot-lines i { display:block; width:100%; height:2rem; border-bottom:1px solid #adbac5 }
+.rubric-key b { color:var(--ink2); font-size:.95rem }
+.record-form { margin-top:.45rem }
+.record-grid { display:grid; gap:.73rem 1.2rem; grid-template-columns:minmax(0,.85fr) repeat(2,minmax(0,1fr)); align-items:center; max-width:37rem; font-size:.96rem; font-weight:550 }
+.record-grid select,.record-extra input { font:inherit; font-size:1rem; background:white; color:var(--ink); border:1px solid #a7bac8; border-radius:9px; min-height:45px; min-width:0; max-width:100%; padding:.32rem .75rem }
+.record-form [aria-invalid=true] { border-color:var(--terra-d); background:var(--bad-bg) }
+.record-extra,.pair-log li { display:flex; align-items:center; justify-content:space-between; gap:.74rem; padding:.58rem 0; border-top:1px solid var(--line); max-width:37rem }
+.record-extra input { width:6rem }
+.form-help { font-size:.93rem; color:var(--teal-d); margin-top:.66rem }
+.pair-log { margin:1rem 0 0; padding:0; list-style:none }
+.pilot-comparison { display:grid; grid-template-columns: minmax(0,1.8fr) repeat(3,minmax(0,.9fr)); max-width:45rem; margin:1rem 0; font-variant-numeric:tabular-nums; gap:0; font-size:.94rem }
+.pilot-comparison>* { display:flex; align-items:center; justify-content:flex-end; padding:.8rem .42rem; border-bottom:1px solid var(--line); line-height:1.3; text-align:right }
+.pilot-comparison>*:nth-child(4n+1) { justify-content:flex-start; text-align:left }
+.pilot-comparison>*:nth-child(-n+4) { color:var(--ink2); font-weight:540 }
+.pilot-comparison>*:nth-last-child(-n+4) { background:var(--ok-bg); border:none }
+@media(max-width:650px){
+  .paper-issues>li { padding:1.1rem }
+  .paper-issues>li::before { width:1.65rem; height:1.65rem; position:static; float:left; margin:0 .6rem .1rem 0 }
+  .options-print { grid-template-columns:1fr }
+  .record-grid { font-size:.86rem; gap:.52rem }
+  .record-grid select { padding:.2rem .3rem }
+}
+@media(max-width:509px){
+  .pilot-comparison { grid-template-columns:repeat(3,minmax(0,1fr)); margin-bottom:1rem; font-size:.89rem }
+  .pilot-comparison>* { justify-content:flex-start; text-align:left; padding:.74rem .36rem; flex-wrap:wrap }
+  .pilot-comparison>*:nth-child(4n+1) { grid-column:1/-1; border:none; font-weight:580; padding-bottom:0 }
+  .pilot-comparison>*:first-child {display:none}
+  .paper-issues>li p { font-size:.98rem }
+  .record-grid { margin-inline:-.32rem; grid-template-columns:auto repeat(2,minmax(0,1fr)) }
+}
+@media print {
+  .paper-label { background:none; color:inherit; border-bottom:.7pt solid #5a6a7e; border-radius:0; padding:.55rem 0 .92rem; margin-bottom:.8rem }
+  .paper-issues>li { display:block; border:0; padding:.74rem 0 .75rem 2.7rem; margin:0 }
+  .paper-issues>li::before { left:0; top:.57rem; background:white; border:1px solid #637284; color:#0a1725; width:1.9rem; height:1.9rem }
+  .paper-issues p { max-width:none; font-size:11pt; font-weight:620; margin-bottom:.72rem }
+  .paper-issues .options-print { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:.47rem 1.2rem; page-break-inside:avoid }
+  .options-print li { font-size:10.5pt }
+  .options-print b { color:#0a1725 }
+  .guide-panel,.pilot-lines { break-inside:avoid }
+  .pilot-lines i { height:1.95rem }
+  .guide-stack>.guide-panel:has(.plan-steps) { break-inside:auto }
+  .plan-steps li { padding:.45rem 0 }
+  .guide-stack .pilot-comparison { font-size:10.5pt }
+}

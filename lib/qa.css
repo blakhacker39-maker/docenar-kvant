@@ -1,0 +1,22 @@
+.qa-wrap { padding:2rem var(--gutter); max-width:1000px; margin:0 auto }
+.qa-wrap p { max-width:67ch }
+.qa-panel,.qa-report { padding:clamp(1.1rem,3vw,2rem); margin:0 0 1.2rem; background:white; border:1px solid var(--line); border-radius:18px }
+.qa-panel h1 { font-size:clamp(1.65rem,4vw,2.7rem) }
+.qa-panel progress { display:block; width:100%; accent-color:var(--teal-d) }
+.qa-panel [data-ok=true] { color:var(--teal-d); font-weight:600 }
+.qa-panel [data-ok=false],.qa-report .issue { color:var(--terra-d) }
+.qa-controls { display:flex; flex-wrap:wrap; gap:.6rem }
+.qa-counts { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:1.1rem; margin:1.25rem 0 1.5rem }
+.qa-counts dt,.qa-note { font-size:.88rem; line-height:1.28; color:var(--ink2) }
+.qa-counts dd { font-weight:650; font-size:1.48rem; margin:0 }
+.qa-report summary { cursor:pointer; font-weight:620 }
+.qa-report ol { padding:0; list-style:none; margin:1rem 0 0; max-width:none }
+.qa-report li { display:flex; justify-content:space-between; line-height:1.3; flex-wrap:wrap; gap:.45rem 1rem; border-top:1px solid var(--line); padding:.8rem 0 }
+.qa-report li>span { display:flex; align-items:center; gap:.45rem; overflow-wrap:anywhere; font-size:.9rem }
+.qa-report .pass { color:var(--teal-d) }
+@media(max-width:550px){
+  .qa-report li { display:block }
+  .qa-report li>span { margin-top:.42rem }
+  .qa-counts { grid-template-columns:repeat(2,minmax(0,1fr)); gap:.77rem .33rem }
+  .qa-counts dt { font-size:.82rem; overflow-wrap:anywhere }
+}

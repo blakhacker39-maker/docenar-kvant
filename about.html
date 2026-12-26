@@ -4,50 +4,36 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>О проекте — DOCENAR • КВАНТ</title>
-<meta name="description" content="Паспорт проекта, источники, лицензии, доступность и ограничения.">
+<link rel="canonical" href="https://blakhacker39-maker.github.io/docenar-kvant/about.html">
+<meta name="description" content="Паспорт, аннотация и автор ресурса. Описание моделей, источники и лицензии. Доступность и хранение прогресса.">
+<meta property="og:title" content="О проекте — DOCENAR • КВАНТ">
+<meta property="og:description" content="Паспорт, аннотация и автор ресурса. Описание моделей, источники и лицензии. Доступность и хранение прогресса.">
+<meta property="og:site_name" content="DOCENAR Квант">
+<meta property="og:locale" content="ru_BY">
+<meta property="og:url" content="https://blakhacker39-maker.github.io/docenar-kvant/about.html">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://blakhacker39-maker.github.io/docenar-kvant/assets/images/og-kvant.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Квант. От света к устройству материи. Опыт со светом.">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="stylesheet" href="lib/style.css">
+<link rel="preload" href="assets/fonts/golos-text-cyrillic-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/golos-text-cyrillic-600-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="lib/interface.css">
 <link rel="icon" href="assets/images/favicon.svg">
 <link rel="apple-touch-icon" href="assets/images/apple-touch-icon.png">
-<meta name="theme-color" content="#1E2E35">
+<meta name="theme-color" content="#0b1b33">
+<link rel="stylesheet" href="lib/handbook.css">
+<link rel="stylesheet" href="lib/about.css">
 </head>
-<body>
+<body class="handbook">
 <script src="lib/physics.js"></script>
 <script src="lib/core.js"></script>
 <script src="lib/toc.js"></script>
-<script>
-(function () {
-  var h = QB.h; QB.topbar('О проекте');
-  var main = h('main', { class: 'wrap', id: 'main' }); document.body.appendChild(main);
-  function sec(t, html) { main.appendChild(h('section', { class: 'card' }, [h('h2', { text: t }), h('div', { raw: html })])); }
-  main.appendChild(h('h1', { text: 'О проекте' }));
-  sec('Паспорт', '<div class="tw"><table class="t">' +
-    '<tr><th>Название</th><td>DOCENAR • КВАНТ. От света к устройству материи</td></tr>' +
-    '<tr><th>Вид ресурса</th><td>Дидактический конструктор: система из ' + QB.TOC.list.length + ' взаимосвязанных учебных модулей (интерактивный ресурс)</td></tr>' +
-    '<tr><th>Учебный предмет, класс</th><td>Физика, XI класс, базовый уровень; учащиеся учреждений среднего специального образования на основе общего базового образования</td></tr>' +
-    '<tr><th>Раздел программы</th><td>Квантовая физика: темы 5–8 учебной программы (постановление Министерства образования Республики Беларусь от 29.07.2025 № 132)</td></tr>' +
-    '<tr><th>Автор</th><td>Слепенчук Илья Олегович, преподаватель физики</td></tr>' +
-    '<tr><th>Учреждение</th><td>Учреждение образования «Гомельский государственный автомеханический колледж», г. Гомель</td></tr>' +
-    '<tr><th>Год</th><td>2026</td></tr>' +
-    '<tr><th>Формат</th><td>HTML5, статический сайт; работает в браузере без установки и без интернета</td></tr></table></div>');
-  sec('Аннотация', '<p>Электронный ресурс дополняет учебники по физике для XI класса. Учащийся выдвигает прогноз, проверяет его на интерактивной модели, отвечает на вопросы для самоконтроля и применяет вывод в новой задаче.</p>' +
-    '<p>Преподаватель может показать опыт на большом экране, дать группе ссылку на конкретный модуль и использовать задания с пояснениями, чтобы обсудить ошибки.</p>');
-  sec('Преимущества ресурса', '<ul><li>Автономные модули с единым интерфейсом.</li><li>Поиск по понятиям и формулам.</li><li>Словарь терминов и определений.</li><li>Сохранение прогресса в браузере.</li><li>Крупный режим для интерактивной панели или экрана с видеопроектором.</li><li>Печатная версия модулей и материалы для преподавателя.</li></ul>');
-  sec('Интерактивные модели и иллюстрации', '<ul><li>Модели рассчитывают результат по формулам. На шаге «Исследование» указано, что упрощает каждая модель.</li><li>Частицы показаны условно. Их размеры и скорости приведены вне масштаба.</li><li>Схемы и анимации созданы специально для ресурса.</li></ul>');
-  sec('Источники', '<ul>' +
-    '<li>Учебная программа по учебному предмету «Физика» для X–XI классов учреждений общего среднего образования (базовый уровень). Утверждена постановлением Министерства образования Республики Беларусь от 29.07.2025 № 132. <a href="https://adu.by/images/2025/08/12/Fizika-10-11.pdf" target="_blank" rel="noopener">adu.by</a></li>' +
-    '<li>OpenStax. University Physics, vol. 2–3 (лицензия CC BY 4.0) — физические модели и проверка формул. <a href="https://openstax.org/details/books/university-physics-volume-3" target="_blank" rel="noopener">openstax.org</a></li>' +
-    '<li>McKagan S. B., Handley W., Perkins K. K., Wieman C. E. A research-based curriculum for teaching the photoelectric effect. American Journal of Physics 77, 87–94 (2009). DOI 10.1119/1.2978181 — методическая опора для модуля о фотоэффекте.</li>' +
-    '<li>CODATA 2018 — значения фундаментальных постоянных.</li>' +
-    '<li>Wang M. et al. The AME 2020 atomic mass evaluation. Chinese Physics C 45, 030003 (2021) — атомные массы.</li>' +
-    '<li>NIST Atomic Spectra Database — длины волн спектральных линий; NuDat (NNDC) — периоды полураспада.</li>' +
-    '<li>UNSCEAR 2008 Report; ICRP Publication 103 — сведения о дозах и естественном фоне.</li>' +
-    '<li>Первичные публикации указаны в разделе «Итог» соответствующих модулей.</li></ul>' +
-    '<p class="note">Числовые значения масс, длин волн и периодов полураспада перед подачей на конкурс сверяются автором с указанными справочниками; журнал проверки ведётся в документации проекта.</p>');
-  sec('Разработка проекта', '<p>Интерактивный образовательный ресурс DOCENAR: содержание, физические модели, задания и интерфейс разработаны для этого курса. Сторонние библиотеки и научные источники перечислены ниже.</p>');
-  sec('Лицензии и права', '<ul><li><b>Шрифты</b> поставляются локально: Golos Text, Playfair Display, PT Serif — все под SIL Open Font License 1.1 (тексты лицензий лежат в папке <code>assets/fonts</code>).</li><li><b>Сторонние библиотеки.</b> В ресурс включены две библиотеки для локальной работы: GSAP 3.15.1 (плавные переходы; бесплатная стандартная лицензия GreenSock) и three.js r187 (интерактивная 3D-орбиталь электрона в теории модуля 7; лицензия MIT). Тексты лицензий — в папке <code>lib</code>. Без них ресурс тоже работает.</li><li><b>Иллюстрации и схемы</b> созданы для этого проекта, сторонних изображений нет.</li><li><b>Внешние ссылки</b> (PhET, OpenStax, справочные базы) ведут на независимые ресурсы, помечены как внешние и для работы ресурса не нужны.</li></ul>');
-  sec('Доступность и данные', '<ul><li>Все действия доступны с клавиатуры; перетаскивание не используется.</li><li>Ошибка в задании сообщается текстом и значком, а не только цветом.</li><li>Схемы имеют текстовые описания; состояние моделей дублируется текстом для программ экранного доступа.</li><li>При системной настройке «уменьшить движение» анимации заменяются статичным кадром.</li><li>Звука в ресурсе нет.</li><li>Ресурс не собирает персональные данные, не использует счётчики и рекламу. Прогресс хранится только в браузере пользователя; его можно экспортировать и удалить (кнопка «Мой прогресс»).</li></ul>');
-  QB.footer();
-})();
-</script>
+<script src="lib/navigation.js"></script>
+<script src="lib/handbook.js"></script>
+<script src="lib/about.js"></script>
+<noscript>Включите JavaScript в браузере, чтобы открыть материалы.</noscript>
 </body>
 </html>
