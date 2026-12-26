@@ -39,7 +39,9 @@ require('./browser.cjs')(async({goto,p,ev,wait,state,store,l,click,width,shot,ch
     await ev(()=>document.querySelectorAll('main details').forEach(d=>d.open=true));
     await check(k);assert.equal(await l('main h2').count(),1);
     if(k==='video'){
-      assert.equal(await l('video').getAttribute('preload'),'none');
+      assert.equal(await l('video').getAttribute('src'),null);
+      assert.equal(await l('video source').count(),0);
+      assert(await l('.presentation-start').isVisible());
       assert.equal(await l('video track').getAttribute('kind'),'captions');
       assert.equal(await l('.video-chapters button').count(),9);
       await shot('video',true);continue;
