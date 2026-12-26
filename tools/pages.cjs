@@ -104,7 +104,7 @@ function layout(book,mark){
       await page.pdf({path:path.join(dir,file+'.pdf'),printBackground:true,preferCSSPageSize:true});
     };
     for(const book of books)await render(book.code,layout(book,mark));
-    await render('foot',books.map(x=>`<footer><span>К содержанию</span><b>${x.caption} ↗</b></footer>`).join(''),`
+    await render('foot',books.map(x=>`<footer><span>К содержанию</span><b>${x.caption} <svg aria-hidden="true" width="13" height="13" viewBox="0 0 18 18" style="vertical-align:-2px"><path d="M3 14L14 3M5 3H14V12" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></b></footer>`).join(''),`
      @page{size:210mm 10.6mm}
      footer{width:186mm;height:10mm;display:grid;grid-template-columns:1fr 1fr 1fr;align-items:center;
       color:#00675f;font-size:12.3px;line-height:18px;font-weight:500;margin:0 auto;border-top:1px solid #d6e3eb;break-after:page}

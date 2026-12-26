@@ -81,6 +81,15 @@ def update_link(uri):
     assert uri.startswith('https://'),uri
     return uri
 def save_doc(d,path,title):
+    for page in d:
+        txt=page.get_text()
+        if any(t in txt for t in ('\x00','\ufffd','undefined','NaN','ЛИЧНЫЙ ЧЕРНОВИК','ЛИЧНОЕ РЕШЕНИЕ')):
+            raise ValueError(f'{title}, с. {page.number+1}. Проверьте символы и содержимое.')
+        if any(ch[1]==0 for run in page.get_texttrace() for ch in run['chars']):
+            raise ValueError(f'{title}, с. {page.number+1}. В шрифте не нашлось нужного символа.')
+        for link in page.get_links():
+            if link['kind']==fitz.LINK_GOTO:assert 0<=link['page']<len(d)
+            elif link['kind']==fitz.LINK_URI:assert link['uri'].startswith('https://') and 'goto.invalid' not in link['uri']
     d.set_metadata(dict(title='Квант · '+title,author='Слепенчук Илья Олегович',subject='Физика. XI класс',keywords='DOCENAR, Квант, физика, Гомель'))
     d.set_language('ru-BY')
     d.save(path,deflate=True,garbage=4,use_objstms=True)
