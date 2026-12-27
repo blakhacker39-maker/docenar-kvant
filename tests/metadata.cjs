@@ -57,6 +57,11 @@ assert(mp4.length>20000000&&mp4.length<32000000);
 const vtt=fs.readFileSync('downloads/DOCENAR-KVANT.ru.vtt','utf8');
 assert(vtt.startsWith('WEBVTT')&&vtt.includes('00:02:23.')&&vtt.match(/-->/g).length>=32,'Проверьте субтитры');
 check('downloads','cover.jpg');
+// The standalone guide and the web build must both go straight to the handbook.
+for (const file of ['lib/navigation.js','downloads/DOCENAR-KVANT.html']) {
+ const source=fs.readFileSync(file,'utf8');
+ assert(source.includes('https://docenar-os.ilya-physics.workers.dev/posobie'),file);
+}
 execFileSync(process.execPath,['tools/build-index.cjs','--check']);
 execFileSync(process.execPath,['tools/standalone.cjs','downloads/DOCENAR-KVANT.html','--check']);
 console.log(pages.length+' pages, '+covers.size+' covers, 7 PDF, MP4, captions, local assets, metadata and portable book verified.');
