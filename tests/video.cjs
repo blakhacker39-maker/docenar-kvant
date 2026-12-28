@@ -15,7 +15,7 @@ require('./browser.cjs')(async({goto,ev,click,p,l,wait,check,assert,wk,out,arg,s
   if(support){
     try{
       const targets=l('.video-chapters button');
-      for (const [index,at,phrase] of [[1,7.2,'Задачи проекта'],[2,21.6,'Актуальность'],[3,36,'Цвет света'],[6,67.2,'Два измерения']]) {
+      for (const [index,at,phrase] of [[1,7.2,'Задачи проекта'],[2,24,'Актуальность'],[3,36,'Цвет света'],[6,67.2,'Два измерения']]) {
         const b=targets.nth(index);
         assert((await b.innerText()).includes(phrase),phrase);
         await click(b);
@@ -26,7 +26,7 @@ require('./browser.cjs')(async({goto,ev,click,p,l,wait,check,assert,wk,out,arg,s
         },[index,at],{timeout:18000});
       }
       await ev(()=>{document.querySelector('video').textTracks[0].mode='showing';});
-      await wait(()=>document.querySelector('video').textTracks[0].cues?.length===43);
+      await wait(()=>document.querySelector('video').textTracks[0].cues?.length===45);
       const times=await ev(()=>{let v=document.querySelector('video');return [v.videoWidth,v.videoHeight,Math.round(v.duration)];});
       assert.deepEqual(times,[1280,720,173]);
       await click(l('.video-chapters button').last());await wait(()=>document.querySelector('video').currentTime>163.1);

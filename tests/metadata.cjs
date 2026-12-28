@@ -55,11 +55,17 @@ assert.equal(mp4.toString('ascii',4,8),'ftyp');
 assert(mp4.indexOf('moov')>0&&mp4.indexOf('moov')<mp4.indexOf('mdat'),'Сведения для перемотки должны быть в начале MP4.');
 assert(mp4.length>20000000&&mp4.length<32000000);
 const vtt=fs.readFileSync('downloads/DOCENAR-KVANT.ru.vtt','utf8');
-assert(vtt.startsWith('WEBVTT')&&vtt.includes('00:02:52.400')&&vtt.match(/-->/g).length===43,'Проверьте субтитры');
+assert(vtt.startsWith('WEBVTT')&&vtt.includes('00:02:52.400')&&vtt.match(/-->/g).length===45,'Проверьте субтитры');
 const captions=vtt.trim().split(/\n\n/).slice(1);
-assert.match(captions[2],/^00:00:07\.350 [^\n]+\nЗадачи конкурсного проекта\./);
-assert.match(captions[6],/^00:00:21\.800 [^\n]+\nАктуальность разработки проекта\./);
-assert.match(captions[11],/^00:00:36\.200 [^\n]+\nФиолетовый луч/);
+assert.match(captions[2],/^00:00:07\.300 [^\n]+\nЗадачи конкурсного проекта\./);
+assert.match(captions[8],/^00:00:24\.080 [^\n]+\nАктуальность разработки проекта\./);
+assert.match(captions[13],/^00:00:36\.200 [^\n]+\nФиолетовый луч/);
+const projectSource=fs.readFileSync('lib/about.js','utf8');
+for(const [i,phrase] of ['базовых знаний','Систематизация знаний','самостоятельной работы','мотивации к изучению','подготовки к аттестации'].entries()){
+  const item=captions[3+i].split('\n').slice(1).join(' ');
+  assert(item.includes(phrase)&&projectSource.includes(item),phrase);
+}
+for(const phrase of ['Задачи конкурсного проекта','Актуальность разработки','текущей и промежуточной аттестации'])assert(projectSource.includes(phrase),phrase);
 check('downloads','cover.jpg');
 // The standalone guide and the web build must both go straight to the handbook.
 for (const file of ['lib/navigation.js','downloads/DOCENAR-KVANT.html']) {

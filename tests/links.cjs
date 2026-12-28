@@ -9,7 +9,7 @@ require('./browser.cjs')(async({p,context,goto,click,ev,l,goStep,wait,check,asse
       foreign.add(link);return;
     }
     const url=new URL(link);
-    for(const [k,v] of url.searchParams)if(!(k==='board'&&v==='1'||k==='show'&&v==='10'||url.href===root+'downloads/DOCENAR-KVANT.mp4?v=20261228'))mismatches.push([link,place]);
+    for(const [k,v] of url.searchParams)if(!(k==='board'&&v==='1'||k==='show'&&v==='10'||url.href===root+'downloads/DOCENAR-KVANT.mp4?v=20261228b'))mismatches.push([link,place]);
     if(url.searchParams.has('show'))assert.equal(url.searchParams.get('board'),'1');
     url.search='';const key=url.href.slice(root.length);
     const list=linkMap.get(key)||[];list.push(place);linkMap.set(key,list);
