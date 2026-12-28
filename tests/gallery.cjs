@@ -43,7 +43,7 @@ require('./browser.cjs')(async({goto,p,ev,wait,state,store,l,click,width,shot,ch
       assert.equal(await l('video source').count(),0);
       assert(await l('.presentation-start').isVisible());
       assert.equal(await l('video track').getAttribute('kind'),'captions');
-      assert.equal(await l('.video-chapters button').count(),9);
+      assert.equal(await l('.video-chapters button').count(),14);
       await shot('video',true);continue;
     }
     if(k==='files'){

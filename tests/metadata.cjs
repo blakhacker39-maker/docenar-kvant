@@ -55,7 +55,11 @@ assert.equal(mp4.toString('ascii',4,8),'ftyp');
 assert(mp4.indexOf('moov')>0&&mp4.indexOf('moov')<mp4.indexOf('mdat'),'Сведения для перемотки должны быть в начале MP4.');
 assert(mp4.length>20000000&&mp4.length<32000000);
 const vtt=fs.readFileSync('downloads/DOCENAR-KVANT.ru.vtt','utf8');
-assert(vtt.startsWith('WEBVTT')&&vtt.includes('00:02:23.')&&vtt.match(/-->/g).length>=32,'Проверьте субтитры');
+assert(vtt.startsWith('WEBVTT')&&vtt.includes('00:02:52.400')&&vtt.match(/-->/g).length===43,'Проверьте субтитры');
+const captions=vtt.trim().split(/\n\n/).slice(1);
+assert.match(captions[2],/^00:00:07\.350 [^\n]+\nЗадачи конкурсного проекта\./);
+assert.match(captions[6],/^00:00:21\.800 [^\n]+\nАктуальность разработки проекта\./);
+assert.match(captions[11],/^00:00:36\.200 [^\n]+\nФиолетовый луч/);
 check('downloads','cover.jpg');
 // The standalone guide and the web build must both go straight to the handbook.
 for (const file of ['lib/navigation.js','downloads/DOCENAR-KVANT.html']) {

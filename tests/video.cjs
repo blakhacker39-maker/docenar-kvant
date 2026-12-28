@@ -1,6 +1,6 @@
 require('./browser.cjs')(async({goto,ev,click,p,l,wait,check,assert,wk,out,arg,shot})=>{
   const movie=[];
-  p.on('request',r=>{if(r.url().endsWith('.mp4'))movie.push(r.url());});
+  p.on('request',r=>{if(new URL(r.url()).pathname.endsWith('.mp4'))movie.push(r.url());});
   await goto('index.html');await goto('about.html');await click('article a[href="#video"]');
   await wait(()=>document.querySelector('video.presentation'));
   await p.waitForTimeout(320);
@@ -11,17 +11,26 @@ require('./browser.cjs')(async({goto,ev,click,p,l,wait,check,assert,wk,out,arg,s
   await shot('video-open');
   assert(await ev(()=>{const t=document.querySelector('.presentation-start .ico');return t.offsetWidth>0&&t.offsetWidth<=30;}),'Значок закрывает текст кнопки');
   await click('.guide-detail summary');await check();
-  assert.equal(await l('.guide-detail h3').count(),9);
+  assert.equal(await l('.guide-detail h3').count(),14);
   if(support){
-    await click(l('.video-chapters button').nth(3));
     try{
-      await p.waitForFunction(()=>{const v=document.querySelector('video');return !v.paused&&v.currentTime>38.39&&v.currentTime<44&&v.readyState>=2;},null,{timeout:11800});
+      const targets=l('.video-chapters button');
+      for (const [index,at,phrase] of [[1,7.2,'Задачи проекта'],[2,21.6,'Актуальность'],[3,36,'Цвет света'],[6,67.2,'Два измерения']]) {
+        const b=targets.nth(index);
+        assert((await b.innerText()).includes(phrase),phrase);
+        await click(b);
+        await p.waitForFunction(([i,t])=>{
+          const v=document.querySelector('video');
+          return !v.paused&&v.currentTime>=t-.05&&v.currentTime<t+5&&v.readyState>=2
+            &&document.querySelectorAll('.video-chapters button')[i].matches('[aria-current=time]');
+        },[index,at],{timeout:18000});
+      }
       await ev(()=>{document.querySelector('video').textTracks[0].mode='showing';});
-      await wait(()=>document.querySelector('video').textTracks[0].cues?.length>30);
+      await wait(()=>document.querySelector('video').textTracks[0].cues?.length===43);
       const times=await ev(()=>{let v=document.querySelector('video');return [v.videoWidth,v.videoHeight,Math.round(v.duration)];});
-      assert.deepEqual(times,[1280,720,144]);
-      await click(l('.video-chapters button').last());await wait(()=>document.querySelector('video').currentTime>124.7);
-      await ev(()=>{const v=document.querySelector('video');v.pause();v.currentTime=138;});
+      assert.deepEqual(times,[1280,720,173]);
+      await click(l('.video-chapters button').last());await wait(()=>document.querySelector('video').currentTime>163.1);
+      await ev(()=>{const v=document.querySelector('video');v.pause();v.currentTime=167;});
       await wait(()=>document.querySelector('video').readyState>=2);
       await shot('video-at-end');
       await ev(()=>{window.savedVideo=document.querySelector('video');window.savedVideo.play().catch(()=>{});});
